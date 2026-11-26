@@ -1,0 +1,48 @@
+<view class="screen">
+  <view class="between welcome">
+    <view>
+      <view class="muted small">一起学，走得更远</view>
+      <view class="greeting">你好，{{profile.nickname}} 👋</view>
+    </view>
+    <view class="points">✦ {{points}} 分</view>
+  </view>
+
+  <view class="hero">
+    <view class="hero-kicker">Study Together</view>
+    <view class="hero-title">找到你的学习节奏</view>
+    <view class="hero-copy">按学习目标与空闲时段，遇见合拍的搭子。</view>
+    <button class="hero-button" bindtap="openPage" data-url="/pages/pk/index">开始今日挑战 <text>→</text></button>
+    <view class="hero-orbit">S</view>
+  </view>
+
+  <view class="between section-row">
+    <text class="section-title">今天想做什么</text>
+    <text class="muted">小步开始也很好</text>
+  </view>
+  <view class="action-grid">
+    <view class="action-card mint" bindtap="openPage" data-url="/pages/pk/index">
+      <text class="action-icon">⚡</text><text class="action-title">答题 PK</text><text class="action-copy">限时挑战</text>
+    </view>
+    <view class="action-card peach" bindtap="openPage" data-url="/pages/games/index">
+      <text class="action-icon">✿</text><text class="action-title">记忆小游戏</text><text class="action-copy">轻松复习</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!profileComplete}}" class="card setup-card">
+    <view class="setup-icon">✦</view><view class="setup-title">先告诉我们你的学习计划</view>
+    <view class="muted">选择学习方向、目标和空闲时段，我们才能为你推荐合拍的搭子。</view>
+    <button class="secondary-btn setup-button" bindtap="openPage" data-url="/pages/profile/edit">完善学习资料</button>
+  </view>
+
+  <view class="between section-row">
+    <text class="section-title">我的日常</text>
+    <text class="link" bindtap="openPage" data-url="/pages/community/index">去记录 →</text>
+  </view>
+  <view wx:if="{{posts.length}}" class="card feed-card" wx:for="{{posts}}" wx:key="id">
+    <view class="between"><text class="feed-name">仅自己可见</text><text class="muted">{{item.time}}</text></view>
+    <image wx:if="{{item.image}}" class="feed-image" src="{{item.image}}" mode="aspectFill" />
+    <view wx:if="{{item.text}}" class="feed-text">{{item.text}}</view>
+  </view>
+  <view wx:if="{{!posts.length}}" class="card setup-card"><view class="setup-icon">▧</view><view class="setup-title">给今天留一条记录</view><view class="muted">照片和文字只属于你。</view><button class="secondary-btn setup-button" bindtap="openPage" data-url="/pages/community/create">记录日常</button></view>
+  <view class="footer-note">把专注留给今天，把进步交给时间。</view>
+</view>

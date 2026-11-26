@@ -1,0 +1,14 @@
+<view class="screen">
+  <view class="between"><view><view class="page-heading">我的日常</view><view class="muted subtitle">把今天收藏起来，只属于你</view></view><button class="write-btn" bindtap="createDiary">＋ 记录</button></view>
+  <view class="private-banner"><text class="lock">⌾</text><view><view class="private-title">仅你可见</view><view class="muted">不会展示给其他人</view></view></view>
+  <view wx:if="{{diary.length === 0}}" class="empty-diary card"><view class="empty-icon">▧</view><view class="empty-title">还没有日常记录</view><view class="muted">记录一张照片、一句话，留住现在</view><button class="primary-btn" bindtap="createDiary">写下第一条</button></view>
+  <view class="card post diary-card" wx:for="{{diary}}" wx:key="id">
+    <view class="between">
+      <view class="poster"><view class="poster-name">我的日常</view><view class="muted time">{{item.time}}</view></view>
+      <view class="private-label">仅你</view>
+    </view>
+    <image wx:if="{{item.image}}" class="diary-image" src="{{item.image}}" mode="aspectFill" />
+    <view wx:if="{{item.text}}" class="post-text">{{item.text}}</view>
+  </view>
+  <view class="community-tip">你的生活，值得被认真记录。</view>
+</view>

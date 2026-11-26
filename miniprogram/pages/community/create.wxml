@@ -1,0 +1,9 @@
+<view class="screen">
+  <view class="private-banner"><text class="lock">⌾</text><view><view class="private-title">这是你的私人日常</view><view class="muted">只有你能看到，适合放照片和生活碎片。</view></view></view>
+  <button class="card photo-picker" bindtap="chooseImage">{{image ? "更换照片" : "添加一张照片"}}<text>　＋</text></button>
+  <image wx:if="{{image}}" class="preview-image" src="{{image}}" mode="aspectFill" />
+  <textarea class="editor" maxlength="300" placeholder="今天想记录什么？写下一句话…" value="{{text}}" bindinput="inputText" />
+  <view class="counter">{{text.length}} / 300</view>
+  <view class="muted safety">内容仅保存在本机，不会发布到公共空间。</view>
+  <button class="primary-btn publish-btn" bindtap="saveDiary">保存日常</button>
+</view>

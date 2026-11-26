@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pk/index",
+    "pages/community/index",
+    "pages/profile/index",
+    "pages/community/create",
+    "pages/profile/edit",
+    "pages/games/index"
+  ],
+  "window": {
+    "backgroundColor": "#F5F7F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F5F7F6",
+    "navigationBarTitleText": "同学伴",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#89938E",
+    "selectedColor": "#16856A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "发现" },
+      { "pagePath": "pages/pk/index", "text": "答题PK" },
+      { "pagePath": "pages/community/index", "text": "日常" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

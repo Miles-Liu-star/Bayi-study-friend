@@ -1,0 +1,35 @@
+<view class="screen">
+  <view class="page-heading">知识挑战</view>
+  <view class="muted subtitle">答对赢积分</view>
+  <view wx:if="{{!started}}" class="card intro-card">
+    <view class="pk-mark">⚡</view>
+    <view class="pk-title">今日综合挑战</view>
+    <view class="muted">约 2 分钟 · 答对每题 +10 分</view>
+    <view class="subject-row"><text>英语</text><text>数学</text><text>语文</text></view>
+    <button class="primary-btn" bindtap="startQuiz">开始挑战</button>
+  </view>
+  <view wx:if="{{started && !finished}}" class="card question-card">
+    <view class="between"><text class="muted">{{questions[index].subject}} · 第 {{index + 1}} / {{questions.length}} 题</text><text class="muted">✦ {{points}} 分</text></view>
+    <view class="progress"><view class="progress-fill" style="width: {{(index + 1) / questions.length * 100}}"></view></view>
+    <view class="question">{{questions[index].question}}</view>
+    <view wx:for="{{questions[index].options}}" wx:key="*this" class="option {{selected !== -1 && index === currentAnswer ? 'right' : ''}} {{selected === index && index !== currentAnswer ? 'wrong' : ''}}" data-index="{{index}}" bindtap="chooseAnswer">
+      <text class="option-letter">{{letters[index]}}</text>{{item}}
+    </view>
+    <view wx:if="{{answerState}}" class="answer-note">{{answerState}}</view>
+    <button wx:if="{{selected !== -1}}" class="primary-btn next-btn" bindtap="nextQuestion">{{index + 1 === questions.length ? "查看成绩" : "下一题"}}</button>
+  </view>
+  <view wx:if="{{finished}}" class="card result-card">
+    <view class="result-icon">✦</view><view class="pk-title">挑战完成</view>
+    <view class="result-score">{{correct}} / {{questions.length}}</view><view class="muted">答对 {{correct}} 题 · 本次获得 {{earned}} 积分</view>
+    <view class="points-total">当前积分：{{points}}</view>
+    <button class="primary-btn" bindtap="restart">再来一局</button>
+  </view>
+  <view class="section-title leaderboard-title">本周积分榜</view>
+  <view class="card ranking">
+    <view class="rank-row"><text class="rank gold">1</text><text class="rank-name">林同学</text><text class="rank-score">460 分</text></view>
+    <view class="rank-row"><text class="rank silver">2</text><text class="rank-name">阿哲</text><text class="rank-score">380 分</text></view>
+    <view class="rank-row"><text class="rank bronze">3</text><text class="rank-name">小雨</text><text class="rank-score">320 分</text></view>
+    <view class="rank-row self"><text class="rank">·</text><text class="rank-name">我 · {{profileName}}</text><text class="rank-score">{{points}} 分</text></view>
+  </view>
+  <view class="muted disclaimer">积分仅用于学习激励</view>
+</view>

@@ -1,0 +1,27 @@
+<view class="screen">
+  <view class="page-heading">给记忆充个电</view>
+  <view class="muted subtitle">几分钟轻松复习，学习仍是主线。</view>
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'flash' ? 'active' : ''}}" data-mode="flash" bindtap="setMode">单词闪卡</view>
+    <view class="mode-tab {{mode === 'match' ? 'active' : ''}}" data-mode="match" bindtap="setMode">记忆翻牌</view>
+  </view>
+  <view wx:if="{{mode === 'flash'}}" class="flash-card" bindtap="toggleMeaning">
+    <view class="muted">ENGLISH · {{wordIndex + 1}} / 3</view>
+    <view class="word">{{words[wordIndex].word}}</view>
+    <view class="meaning {{revealed ? '' : 'hidden'}}">{{revealed ? words[wordIndex].meaning : '轻触卡片查看释义'}}</view>
+    <view class="flash-actions">
+      <button class="secondary-btn" catchtap="toggleMeaning">{{revealed ? "再看一遍" : "显示释义"}}</button>
+      <button class="primary-btn next-word" catchtap="nextWord">下一张 →</button>
+    </view>
+  </view>
+  <view wx:if="{{mode === 'match'}}" class="memory-wrap">
+    <view class="between memory-heading"><text class="section-title">词义配对</text><text class="muted">{{matches}} / 3 对 · {{attempts}} 次翻牌</text></view>
+    <view class="memory-grid">
+      <view wx:for="{{cards}}" wx:key="id" class="memory-card {{item.matched ? 'matched' : ''}}" data-id="{{item.id}}" bindtap="flipCard">
+        <text wx:if="{{item.revealed || item.matched}}">{{item.label}}</text><text wx:else>✿</text>
+      </view>
+    </view>
+    <button class="secondary-btn reset-btn" bindtap="resetCards">重新开始</button>
+  </view>
+  <view class="gentle-note">休息一下，再回到你的学习计划吧 ☺</view>
+</view>

@@ -1,0 +1,33 @@
+<view class="screen">
+  <view class="form-section">基本资料</view>
+  <view class="form-card">
+    <view class="field-label">昵称</view><input class="input" value="{{profile.nickname}}" data-field="nickname" bindinput="inputField" maxlength="16" />
+    <view class="field-label">学校 / 年级（可选）</view><input class="input" value="{{profile.school}}" data-field="school" bindinput="inputField" maxlength="30" />
+    <view class="field-label">一句话介绍（可选）</view><input class="input" value="{{profile.bio}}" data-field="bio" bindinput="inputField" maxlength="60" />
+  </view>
+  <view class="form-section">学习方向 <text>可多选</text></view>
+  <checkbox-group class="choice-card" bindchange="chooseSubjects">
+    <label class="choice" wx:for="{{subjectOptions}}" wx:key="value"><checkbox value="{{item.value}}" checked="{{item.checked}}" color="#16856a" />{{item.value}}</label>
+  </checkbox-group>
+  <view class="form-section">细分标签 <text>最多 5 个，可选</text></view>
+  <checkbox-group class="choice-card" bindchange="chooseTags">
+    <label class="choice" wx:for="{{tagOptions}}" wx:key="value"><checkbox value="{{item.value}}" checked="{{item.checked}}" color="#16856a" />{{item.value}}</label>
+  </checkbox-group>
+  <view class="form-section">学习目标</view>
+  <view class="form-card">
+    <picker mode="selector" range="{{goalTypes}}" value="{{goalTypeIndex}}" bindchange="chooseGoalType">
+      <view class="goal-type">目标类型 <text>{{goalTypes[goalTypeIndex]}}　⌄</text></view>
+    </picker>
+    <input class="input" value="{{profile.goal}}" data-field="goal" bindinput="inputField" placeholder="例如：三个月后通过 IELTS 7.0" maxlength="60" />
+  </view>
+  <view class="form-section">偏好学习方式 <text>可多选</text></view>
+  <checkbox-group class="choice-card" bindchange="chooseModes">
+    <label class="choice" wx:for="{{modeOptions}}" wx:key="value"><checkbox value="{{item.value}}" checked="{{item.checked}}" color="#16856a" />{{item.value}}</label>
+  </checkbox-group>
+  <view class="form-section">可学习时段 <text>可多选</text></view>
+  <checkbox-group class="choice-card" bindchange="chooseSchedules">
+    <label class="choice" wx:for="{{scheduleOptions}}" wx:key="value"><checkbox value="{{item.value}}" checked="{{item.checked}}" color="#16856a" />{{item.value}}</label>
+  </checkbox-group>
+  <view class="privacy">资料仅用于学习搭子推荐。不要填写手机号、住址等敏感信息。</view>
+  <button class="primary-btn save-btn" bindtap="save">保存资料</button>
+</view>

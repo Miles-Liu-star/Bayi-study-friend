@@ -1,0 +1,22 @@
+.welcome { padding: 8rpx 2rpx 28rpx; }
+.small { font-size: 23rpx; }
+.greeting { margin-top: 8rpx; font-size: 38rpx; font-weight: 750; }
+.points { color: #b27b30; background: #fff3da; padding: 12rpx 18rpx; border-radius: 30rpx; font-size: 24rpx; }
+.hero { position: relative; overflow: hidden; min-height: 310rpx; padding: 34rpx; border-radius: 30rpx; color: #fff; background: linear-gradient(125deg,#167b62,#45ae83); }
+.hero-kicker { font-size: 20rpx; letter-spacing: 3rpx; color: #d3f0e2; }
+.hero-title { margin-top: 20rpx; font-size: 42rpx; font-weight: 750; position: relative; z-index: 1; }
+.hero-copy { margin-top: 10rpx; color: #e2f5e9; font-size: 25rpx; position: relative; z-index: 1; }
+.hero-button { display: inline-block; margin: 26rpx 0 0; height: 66rpx; line-height: 66rpx; padding: 0 22rpx; border-radius: 16rpx; background: #fff; color: #167b62; font-size: 24rpx; position: relative; z-index: 1; }
+.hero-button text { margin-left: 12rpx; }
+.hero-orbit { position: absolute; width: 220rpx; height: 220rpx; line-height: 220rpx; text-align: center; right: -24rpx; bottom: -40rpx; border: 2rpx solid rgba(255,255,255,.2); border-radius: 50%; color: rgba(255,255,255,.13); font-size: 120rpx; font-weight: 800; }
+.section-row { margin: 38rpx 2rpx 18rpx; }
+.section-row .muted, .link { font-size: 23rpx; }
+.link { color: #16856a; }
+.action-grid { display: flex; margin-right: -9rpx; }
+.action-card { flex: 1; min-height: 184rpx; margin-right: 18rpx; border-radius: 22rpx; padding: 22rpx; display: flex; flex-direction: column; }
+.mint { background: #e7f4ed; }.peach { background: #fff0e3; }
+.action-icon { font-size: 33rpx; }.action-title { margin-top: 10rpx; font-size: 29rpx; font-weight: 700; }.action-copy { margin-top: 5rpx; color: #78827d; font-size: 22rpx; }
+.feed-card { padding: 24rpx; }.feed-name { font-size: 25rpx; font-weight: 650; }.feed-card .muted { font-size: 21rpx; }.feed-text { margin-top: 15rpx; line-height: 1.65; font-size: 26rpx; }
+.feed-image { width: 100%; height: 220rpx; margin-top: 16rpx; border-radius: 14rpx; }
+.footer-note { text-align: center; padding: 38rpx 0 10rpx; color: #a4ada8; font-size: 22rpx; }
+.setup-card { margin-top: 20rpx; text-align: center; }.setup-icon { color: #16856a; font-size: 42rpx; }.setup-title { margin: 10rpx 0; font-size: 28rpx; font-weight: 700; }.setup-card .muted { font-size: 23rpx; line-height: 1.5; }.setup-button { margin-top: 20rpx; }

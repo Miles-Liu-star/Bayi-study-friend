@@ -1,0 +1,29 @@
+<view class="screen">
+  <view class="profile-top">
+    <view class="between">
+      <view class="row"><view class="avatar big">{{profile.nickname[0]}}</view><view class="profile-text"><view class="profile-name">{{profile.nickname}}</view><view class="muted">{{profile.school}}</view></view></view>
+      <view class="edit-link" bindtap="openPage" data-url="/pages/profile/edit">编辑资料　›</view>
+    </view>
+    <view class="bio">{{profile.bio}}</view>
+  </view>
+  <view class="stats card">
+    <view class="stat"><view class="stat-value">{{points}}</view><view class="muted">学习积分</view></view>
+    <view class="stat-divider"></view>
+    <view class="stat"><view class="stat-value">{{diaryCount}}</view><view class="muted">日常记录</view></view>
+    <view class="stat-divider"></view>
+    <view class="stat"><view class="stat-value">{{profile.subjects.length}}</view><view class="muted">学习方向</view></view>
+  </view>
+  <view class="section-title section">我的学习</view>
+  <view class="card info-card">
+    <view class="info-row"><text>学习方向</text><view><text class="pill" wx:for="{{profile.subjects}}" wx:key="*this">{{item}}</text></view></view>
+    <view class="info-row" wx:if="{{profile.tags.length}}"><text>兴趣标签</text><view><text class="pill" wx:for="{{profile.tags}}" wx:key="*this">{{item}}</text></view></view>
+    <view class="info-row"><text>学习目标</text><text class="info-value">{{profile.goal}}</text></view>
+    <view class="info-row"><text>可学习时段</text><view><text class="pill" wx:for="{{profile.schedule}}" wx:key="*this">{{item}}</text></view></view>
+  </view>
+  <view class="section-title section">更多</view>
+  <view class="card menu">
+    <view class="menu-row" bindtap="openPage" data-url="/pages/games/index"><text>✿　记忆小游戏</text><text class="muted">轻松复习　›</text></view>
+    <view class="menu-row" bindtap="openPage" data-url="/pages/community/index"><text>◷　我的日常</text><text class="muted">仅自己可见　›</text></view>
+  </view>
+  <view class="footer">同学伴 · 让学习不再孤单</view>
+</view>
